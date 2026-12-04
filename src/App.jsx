@@ -9,6 +9,31 @@ import { crosswalkRecords, crosswalkSource } from './standards-data.js'
 import { contextDomains, getOperationalContext, operationalContexts } from './context-data.js'
 import { assessmentGuide, conditionTerms, lifecycleStages } from './guidance-data.js'
 
+const december4Brief = [
+  {
+    "title": "Xerox publishes a security patch cluster for FreeFlow Print Server v7",
+    "category": "Output infrastructure / Production print",
+    "confirmed": "On December 1, Xerox listed bulletin XRX26-021, dated November 30. It announces the October 2026 patch cluster for supported FreeFlow Print Server v7 installations running Solaris 11.4 on specified Nuvera presses. The cluster supersedes July’s and is too large for Update Manager. Xerox documents a workaround for sites using STIG hardening scripts so SSH remains usable.",
+    "why": "A production press and its print server have separate patch states. The server update covers Solaris and bundled components such as OpenJDK, Apache HTTP Server, OpenSSL, and OpenSSH.",
+    "inference": "The bulletin does not report active exploitation. Current press firmware alone is not evidence that the attached print server is patched.",
+    "implication": "In an output-system assessment, verify the installed FreeFlow and Solaris versions and patch-cluster date separately from press firmware; record whether the STIG workaround applies.",
+    "source": "Xerox security bulletin XRX26-021",
+    "url": "https://securitydocs.business.xerox.com/wp-content/uploads/2026/12/Xerox-Security-Bulletin-XRX26-021-for-Xerox-FreeFlow-Print-Server-v7.pdf"
+  },
+  {
+    "title": "HHS settles a ransomware investigation over inadequate HIPAA risk analysis",
+    "category": "Regulated environments / HIPAA",
+    "confirmed": "On December 3, HHS OCR announced a $100,000 settlement and a two-year corrective action plan with Electrostim Medical Services. OCR found its electronic protected health information (ePHI) risk analysis inadequate after a ransomware incident potentially exposed information for 542,990 people. This is enforcement of an existing requirement, not a new rule.",
+    "why": "OCR advises regulated entities to identify where ePHI resides and trace where it enters, moves through, and leaves their systems. That guidance helps organizations carry out the existing risk-analysis requirement; the settlement did not create a separate requirement.",
+    "inference": "HHS did not identify printers or MFPs as involved. OSI’s interpretation is that print, scan, and fax workflows belong in the scope analysis where they handle ePHI.",
+    "implication": "Trace one ePHI workflow from the originating application through the print queue, scan destination, or fax service, and document any temporary storage and access controls.",
+    "source": "HHS OCR enforcement announcement",
+    "url": "https://www.hhs.gov/press-room/hhs-ocr-settles-ransomware-investigation-electrostim-medical-services.html",
+    "source2": "Resolution agreement and corrective action plan",
+    "url2": "https://www.hhs.gov/sites/default/files/ocr-emsi-racap.pdf"
+  }
+]
+
 const november20Brief = [
   {
     title: 'CISA warns of critical Java Base64 decoder vulnerability in bundled runtimes',
@@ -424,7 +449,7 @@ function BriefingsPage(){
       <a href="/" className="kc-back"><ArrowLeft size={15}/> Output Security Institute</a>
       <div className="eyebrow"><span></span> Primary-source developments for output environments</div>
       <h1>OSI Security<br/><em>Brief.</em></h1>
-      <div className="brief-hero-meta"><span><CalendarDays size={17}/> November 20, 2026</span><span>Current security review</span><span>One material development</span></div>
+      <div className="brief-hero-meta"><span><CalendarDays size={17}/> December 4, 2026</span><span>Current security review</span><span>Two material developments</span></div>
       <p>OSI identifies developments that deserve attention, explains why they matter to output systems and physical information, and distinguishes confirmed facts from OSI interpretation.</p>
     </section>
 
@@ -434,7 +459,32 @@ function BriefingsPage(){
     </section>
 
     <section className="brief-none section">
-      <div className="section-number">NOVEMBER 20 CURRENT REVIEW</div>
+      <div className="section-number">DECEMBER 4 CURRENT REVIEW</div>
+      <h2>Two developments met the publication threshold.</h2>
+      <p>A production print-server patch and a HIPAA risk-analysis enforcement action met the publication threshold.</p>
+    </section>
+
+    <section className="brief-list">
+      {december4Brief.map((item,i)=><article className="brief-item" key={item.title}>
+        <div className="brief-index"><span>{String(i+1).padStart(2,'0')}</span><small>{item.category}</small></div>
+        <div className="brief-content"><h2>{item.title}</h2>
+          <div className="brief-fact"><strong>Confirmed</strong><p>{item.confirmed}</p></div>
+          {item.inference&&<div className="brief-inference"><strong>OSI inference</strong><p>{item.inference}</p></div>}
+          <div className="brief-why"><strong>Why it matters</strong><p>{item.why}</p></div>
+          <div className="brief-implication"><strong>Assessment application</strong><p>{item.implication}</p></div>
+
+        </div>
+        <div className="brief-sources"><a href={item.url} target="_blank" rel="noreferrer">{item.source} <ExternalLink size={14}/></a>{item.url2&&<a href={item.url2} target="_blank" rel="noreferrer">{item.source2} <ExternalLink size={14}/></a>}</div>
+      </article>)}
+    </section>
+    <section className="brief-none section">
+      <div className="section-number">NOVEMBER 28–DECEMBER 4</div>
+      <h2>No other material developments.</h2>
+      <p>No material update was identified in NIST SP 800-171 or CMMC, general Zero Trust guidance, Windows Protected Print or Windows Ready Print, IPP standards, printer or MFP firmware vulnerabilities, or confirmed output-device data exposure. No additional regulated-environment development met the threshold.</p>
+    </section>
+
+    <section className="brief-none section">
+      <div className="section-number">NOVEMBER 20 REVIEW — PRESERVED</div>
       <h2>One development met the publication threshold.</h2>
       <p>CISA warned of a critical vulnerability in certain Java runtimes. The output-security significance is the need to account for bundled runtimes in print-management and document-workflow infrastructure; no printer-specific impact is asserted without manufacturer evidence.</p>
     </section>
@@ -1003,7 +1053,7 @@ function App() {
     <Header />
     <main>
       <section className="hero">
-        <a className="latest-brief-link" href="/briefings"><span>Latest Security Brief</span><span aria-hidden="true">/</span><span>November 20, 2026</span></a>
+        <a className="latest-brief-link" href="/briefings"><span>Latest Security Brief</span><span aria-hidden="true">/</span><span>December 4, 2026</span></a>
         <div className="hero-layout">
           <div className="hero-editorial">
             <div className="eyebrow"><span></span> Output security / the digital–physical boundary</div>
@@ -1089,8 +1139,8 @@ function App() {
       <section className="weekly-brief section" id="weekly-brief">
         <div className="section-number">05 / WEEKLY SECURITY BRIEF</div>
         <div className="weekly-grid">
-          <div className="weekly-copy"><div className="weekly-date"><CalendarDays size={17}/> November 20, 2026</div><h2>What changed.<br/><em>Why it matters.</em></h2><p>OSI reviews authoritative sources for developments affecting output systems, physical information, security, compliance, and continuity. Each brief separates confirmed facts from OSI interpretation and records when no material development was found.</p><a className="button primary" href="/briefings">Read the November 20 brief <ArrowRight size={18}/></a></div>
-          <div className="weekly-list"><span>LATEST BRIEF / ONE MATERIAL DEVELOPMENT</span><a href="/briefings"><b>01</b><p>CISA warns of a critical Java runtime vulnerability, highlighting bundled-component visibility in output infrastructure.</p><ArrowRight size={16}/></a></div>
+          <div className="weekly-copy"><div className="weekly-date"><CalendarDays size={17}/> December 4, 2026</div><h2>What changed.<br/><em>Why it matters.</em></h2><p>OSI reviews authoritative sources for developments affecting output systems, physical information, security, compliance, and continuity. Each brief separates confirmed facts from OSI interpretation and records when no material development was found.</p><a className="button primary" href="/briefings">Read the December 4 brief <ArrowRight size={18}/></a></div>
+          <div className="weekly-list"><span>LATEST BRIEF / TWO MATERIAL DEVELOPMENTS</span><a href="/briefings"><b>01</b><p>Xerox publishes a security patch cluster for FreeFlow Print Server v7.</p><ArrowRight size={16}/></a><a href="/briefings"><b>02</b><p>HHS settles a ransomware investigation over inadequate HIPAA risk analysis.</p><ArrowRight size={16}/></a></div>
         </div>
       </section>
 
