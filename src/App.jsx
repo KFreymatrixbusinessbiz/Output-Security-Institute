@@ -9,6 +9,21 @@ import { crosswalkRecords, crosswalkSource } from './standards-data.js'
 import { contextDomains, getOperationalContext, operationalContexts } from './context-data.js'
 import { assessmentGuide, conditionTerms, lifecycleStages } from './guidance-data.js'
 
+const december11Brief = [
+  {
+    "title": "PaperCut adds a Java4Shell fix for NG/MF 25.x",
+    "category": "Output infrastructure / Print management",
+    "confirmed": "PaperCut released 25.0.14 on December 8, 2026 with an updated bundled Java runtime. Its December 10 security log lists 25.0.14 and 26.0.7 as resolving CVE-2026-114938. This is a new remediation option for 25.x, not a new vulnerability disclosure.",
+    "why": "Organizations on 25.x can apply a vendor-listed fix without moving to 26.x. Updating system Java alone does not verify that PaperCut’s bundled runtime was updated.",
+    "inference": "This is a print-management server issue, not a printer firmware finding or evidence that print-job data was exposed.",
+    "implication": "Record each PaperCut NG/MF application server’s installed build and compare it with the vendor-listed fixed release for its branch before closing the finding.",
+    "source": "PaperCut MF release history",
+    "url": "https://www.papercut.com/products/mf/release-history/all/",
+    "source2": "PaperCut security vulnerability log",
+    "url2": "https://www.papercut.com/kb/Main/security-vulnerability-log/"
+  }
+]
+
 const december4Brief = [
   {
     "title": "Xerox publishes a security patch cluster for FreeFlow Print Server v7",
@@ -449,7 +464,7 @@ function BriefingsPage(){
       <a href="/" className="kc-back"><ArrowLeft size={15}/> Output Security Institute</a>
       <div className="eyebrow"><span></span> Primary-source developments for output environments</div>
       <h1>OSI Security<br/><em>Brief.</em></h1>
-      <div className="brief-hero-meta"><span><CalendarDays size={17}/> December 4, 2026</span><span>Current security review</span><span>Two material developments</span></div>
+      <div className="brief-hero-meta"><span><CalendarDays size={17}/> December 11, 2026</span><span>Current security review</span><span>One material development</span></div>
       <p>OSI identifies developments that deserve attention, explains why they matter to output systems and physical information, and distinguishes confirmed facts from OSI interpretation.</p>
     </section>
 
@@ -459,7 +474,32 @@ function BriefingsPage(){
     </section>
 
     <section className="brief-none section">
-      <div className="section-number">DECEMBER 4 CURRENT REVIEW</div>
+      <div className="section-number">DECEMBER 11 CURRENT REVIEW</div>
+      <h2>One development met the publication threshold.</h2>
+      <p>PaperCut added a fix for its previously disclosed bundled Java vulnerability to the NG/MF 25.x release line.</p>
+    </section>
+
+    <section className="brief-list">
+      {december11Brief.map((item,i)=><article className="brief-item" key={item.title}>
+        <div className="brief-index"><span>{String(i+1).padStart(2,'0')}</span><small>{item.category}</small></div>
+        <div className="brief-content"><h2>{item.title}</h2>
+          <div className="brief-fact"><strong>Confirmed</strong><p>{item.confirmed}</p></div>
+          {item.inference&&<div className="brief-inference"><strong>OSI inference</strong><p>{item.inference}</p></div>}
+          <div className="brief-why"><strong>Why it matters</strong><p>{item.why}</p></div>
+          <div className="brief-implication"><strong>Assessment application</strong><p>{item.implication}</p></div>
+
+        </div>
+        <div className="brief-sources"><a href={item.url} target="_blank" rel="noreferrer">{item.source} <ExternalLink size={14}/></a>{item.url2&&<a href={item.url2} target="_blank" rel="noreferrer">{item.source2} <ExternalLink size={14}/></a>}</div>
+      </article>)}
+    </section>
+    <section className="brief-none section">
+      <div className="section-number">DECEMBER 5–11</div>
+      <h2>No other material developments identified.</h2>
+      <p>No material update was identified in printer or MFP firmware, NIST SP 800-171 or CMMC, HIPAA or other regulated environments, Zero Trust, Windows Protected Print or Windows Ready Print, IPP standards, or confirmed output-device data exposure.</p>
+    </section>
+
+    <section className="brief-none section">
+      <div className="section-number">DECEMBER 4 REVIEW — PRESERVED</div>
       <h2>Two developments met the publication threshold.</h2>
       <p>A production print-server patch and a HIPAA risk-analysis enforcement action met the publication threshold.</p>
     </section>
@@ -1053,7 +1093,7 @@ function App() {
     <Header />
     <main>
       <section className="hero">
-        <a className="latest-brief-link" href="/briefings"><span>Latest Security Brief</span><span aria-hidden="true">/</span><span>December 4, 2026</span></a>
+        <a className="latest-brief-link" href="/briefings"><span>Latest Security Brief</span><span aria-hidden="true">/</span><span>December 11, 2026</span></a>
         <div className="hero-layout">
           <div className="hero-editorial">
             <div className="eyebrow"><span></span> Output security / the digital–physical boundary</div>
@@ -1139,8 +1179,8 @@ function App() {
       <section className="weekly-brief section" id="weekly-brief">
         <div className="section-number">05 / WEEKLY SECURITY BRIEF</div>
         <div className="weekly-grid">
-          <div className="weekly-copy"><div className="weekly-date"><CalendarDays size={17}/> December 4, 2026</div><h2>What changed.<br/><em>Why it matters.</em></h2><p>OSI reviews authoritative sources for developments affecting output systems, physical information, security, compliance, and continuity. Each brief separates confirmed facts from OSI interpretation and records when no material development was found.</p><a className="button primary" href="/briefings">Read the December 4 brief <ArrowRight size={18}/></a></div>
-          <div className="weekly-list"><span>LATEST BRIEF / TWO MATERIAL DEVELOPMENTS</span><a href="/briefings"><b>01</b><p>Xerox publishes a security patch cluster for FreeFlow Print Server v7.</p><ArrowRight size={16}/></a><a href="/briefings"><b>02</b><p>HHS settles a ransomware investigation over inadequate HIPAA risk analysis.</p><ArrowRight size={16}/></a></div>
+          <div className="weekly-copy"><div className="weekly-date"><CalendarDays size={17}/> December 11, 2026</div><h2>What changed.<br/><em>Why it matters.</em></h2><p>OSI reviews authoritative sources for developments affecting output systems, physical information, security, compliance, and continuity. Each brief separates confirmed facts from OSI interpretation and records when no material development was found.</p><a className="button primary" href="/briefings">Read the December 11 brief <ArrowRight size={18}/></a></div>
+          <div className="weekly-list"><span>LATEST BRIEF / ONE MATERIAL DEVELOPMENT</span><a href="/briefings"><b>01</b><p>PaperCut adds a Java4Shell fix for NG/MF 25.x.</p><ArrowRight size={16}/></a></div>
         </div>
       </section>
 
