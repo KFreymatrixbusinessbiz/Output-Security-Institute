@@ -9,6 +9,29 @@ import { crosswalkRecords, crosswalkSource } from './standards-data.js'
 import { contextDomains, getOperationalContext, operationalContexts } from './context-data.js'
 import { assessmentGuide, conditionTerms, lifecycleStages } from './guidance-data.js'
 
+const december18Brief = [
+  {
+    "title": "Xerox issues a critical FreeFlow v24 patch for Windows 10 LTSB",
+    "category": "Output infrastructure / Production print",
+    "confirmed": "On December 17, Xerox published XRX26-025, the first security patch for the Windows 10 LTSB edition of FreeFlow Print Server v24 used with iGen 5 and Baltoro HF presses. It addresses Windows and bundled software vulnerabilities. Xerox reports no known exploitation against its products and explicitly excludes Windows 10 LTSC installations from this update.",
+    "why": "The update changes Windows and bundled components without changing the FreeFlow application version.",
+    "inference": "Two servers reporting the same FreeFlow version can require different updates. The FreeFlow version alone does not establish patch status.",
+    "implication": "Record the server’s Windows servicing edition and verify the installed security update separately from the FreeFlow application version and press firmware.",
+    "source": "Xerox Security Bulletin XRX26-025",
+    "url": "https://securitydocs.business.xerox.com/wp-content/uploads/2026/12/Xerox-Security-Bulletin-XRX26-025-for-FreeFlow-Print-Server-v24-Windows-10-LTSB-October-2026-Security-Patch-Update.pdf"
+  },
+  {
+    "title": "HHS settles Central Kentucky Radiology ransomware investigation",
+    "category": "Regulated environments / HIPAA",
+    "confirmed": "On December 17, HHS OCR announced a $185,000 settlement and two-year corrective action plan after finding the practice’s ePHI risk analysis inadequate. The incident potentially exposed information for 166,953 individuals, including radiology images and reports. This enforces an existing HIPAA Security Rule requirement; it does not create a new one.",
+    "why": "The case highlights the importance of accounting for where electronic health information goes after it leaves the originating application.",
+    "inference": "HHS did not identify print, scan, or fax systems as involved. Their relevance depends on whether they handle electronic protected health information in the assessed workflow.",
+    "implication": "Trace one radiology report from finalization to delivery and verify that any print queue, fax service, or document-routing system and temporary electronic copies are accounted for in the risk analysis.",
+    "source": "HHS OCR enforcement announcement",
+    "url": "https://www.hhs.gov/press-room/hhs-ocr-settles-ransomware-investigation-of-central-kentucky-radiology-pllc.html"
+  }
+]
+
 const december11Brief = [
   {
     "title": "PaperCut adds a Java4Shell fix for NG/MF 25.x",
@@ -464,7 +487,7 @@ function BriefingsPage(){
       <a href="/" className="kc-back"><ArrowLeft size={15}/> Output Security Institute</a>
       <div className="eyebrow"><span></span> Primary-source developments for output environments</div>
       <h1>OSI Security<br/><em>Brief.</em></h1>
-      <div className="brief-hero-meta"><span><CalendarDays size={17}/> December 11, 2026</span><span>Current security review</span><span>One material development</span></div>
+      <div className="brief-hero-meta"><span><CalendarDays size={17}/> December 18, 2026</span><span>Current security review</span><span>Two material developments</span></div>
       <p>OSI identifies developments that deserve attention, explains why they matter to output systems and physical information, and distinguishes confirmed facts from OSI interpretation.</p>
     </section>
 
@@ -474,7 +497,32 @@ function BriefingsPage(){
     </section>
 
     <section className="brief-none section">
-      <div className="section-number">DECEMBER 11 CURRENT REVIEW</div>
+      <div className="section-number">DECEMBER 18 CURRENT REVIEW</div>
+      <h2>Two developments met the publication threshold.</h2>
+      <p>A critical production print-server patch and a HIPAA risk-analysis settlement met the publication threshold.</p>
+    </section>
+
+    <section className="brief-list">
+      {december18Brief.map((item,i)=><article className="brief-item" key={item.title}>
+        <div className="brief-index"><span>{String(i+1).padStart(2,'0')}</span><small>{item.category}</small></div>
+        <div className="brief-content"><h2>{item.title}</h2>
+          <div className="brief-fact"><strong>Confirmed</strong><p>{item.confirmed}</p></div>
+          {item.inference&&<div className="brief-inference"><strong>OSI inference</strong><p>{item.inference}</p></div>}
+          <div className="brief-why"><strong>Why it matters</strong><p>{item.why}</p></div>
+          <div className="brief-implication"><strong>Assessment application</strong><p>{item.implication}</p></div>
+
+        </div>
+        <div className="brief-sources"><a href={item.url} target="_blank" rel="noreferrer">{item.source} <ExternalLink size={14}/></a>{item.url2&&<a href={item.url2} target="_blank" rel="noreferrer">{item.source2} <ExternalLink size={14}/></a>}</div>
+      </article>)}
+    </section>
+    <section className="brief-none section">
+      <div className="section-number">DECEMBER 12–18</div>
+      <h2>No other material developments identified.</h2>
+      <p>No material update was identified in printer or MFP firmware, NIST SP 800-171 or CMMC, other output-relevant regulated-environment changes, Zero Trust, Windows Protected Print or Windows Ready Print, IPP standards, or confirmed output-device data exposure.</p>
+    </section>
+
+    <section className="brief-none section">
+      <div className="section-number">DECEMBER 11 REVIEW — PRESERVED</div>
       <h2>One development met the publication threshold.</h2>
       <p>PaperCut added a fix for its previously disclosed bundled Java vulnerability to the NG/MF 25.x release line.</p>
     </section>
@@ -1093,7 +1141,7 @@ function App() {
     <Header />
     <main>
       <section className="hero">
-        <a className="latest-brief-link" href="/briefings"><span>Latest Security Brief</span><span aria-hidden="true">/</span><span>December 11, 2026</span></a>
+        <a className="latest-brief-link" href="/briefings"><span>Latest Security Brief</span><span aria-hidden="true">/</span><span>December 18, 2026</span></a>
         <div className="hero-layout">
           <div className="hero-editorial">
             <div className="eyebrow"><span></span> Output security / the digital–physical boundary</div>
@@ -1179,8 +1227,8 @@ function App() {
       <section className="weekly-brief section" id="weekly-brief">
         <div className="section-number">05 / WEEKLY SECURITY BRIEF</div>
         <div className="weekly-grid">
-          <div className="weekly-copy"><div className="weekly-date"><CalendarDays size={17}/> December 11, 2026</div><h2>What changed.<br/><em>Why it matters.</em></h2><p>OSI reviews authoritative sources for developments affecting output systems, physical information, security, compliance, and continuity. Each brief separates confirmed facts from OSI interpretation and records when no material development was found.</p><a className="button primary" href="/briefings">Read the December 11 brief <ArrowRight size={18}/></a></div>
-          <div className="weekly-list"><span>LATEST BRIEF / ONE MATERIAL DEVELOPMENT</span><a href="/briefings"><b>01</b><p>PaperCut adds a Java4Shell fix for NG/MF 25.x.</p><ArrowRight size={16}/></a></div>
+          <div className="weekly-copy"><div className="weekly-date"><CalendarDays size={17}/> December 18, 2026</div><h2>What changed.<br/><em>Why it matters.</em></h2><p>OSI reviews authoritative sources for developments affecting output systems, physical information, security, compliance, and continuity. Each brief separates confirmed facts from OSI interpretation and records when no material development was found.</p><a className="button primary" href="/briefings">Read the December 18 brief <ArrowRight size={18}/></a></div>
+          <div className="weekly-list"><span>LATEST BRIEF / TWO MATERIAL DEVELOPMENTS</span><a href="/briefings"><b>01</b><p>Xerox issues a critical FreeFlow v24 patch for Windows 10 LTSB</p><ArrowRight size={16}/></a><a href="/briefings"><b>02</b><p>HHS settles Central Kentucky Radiology ransomware investigation</p><ArrowRight size={16}/></a></div>
         </div>
       </section>
 
